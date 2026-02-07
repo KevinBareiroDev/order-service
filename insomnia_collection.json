@@ -1,0 +1,210 @@
+{
+	"_type": "export",
+	"__export_format": 4,
+	"__export_date": "2024-02-06T00:00:00.000Z",
+	"__export_source": "insomnia.desktop.app:v2023.5.8",
+	"resources": [
+		{
+			"_id": "req_list_orders",
+			"parentId": "fld_orders",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"url": "{{ _.base_url }}/api/orders",
+			"name": "Listar todos los pedidos",
+			"description": "Obtiene la lista completa de pedidos registrados en el sistema",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1707177600000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_create_order",
+			"parentId": "fld_orders",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"url": "{{ _.base_url }}/api/orders",
+			"name": "Crear nuevo pedido",
+			"description": "Crea un nuevo pedido. El pedido se crea con estado 'pending' y se encola automáticamente para procesamiento en segundo plano.",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n  \"customer_name\": \"Juan Pérez\",\n  \"customer_email\": \"juan.perez@example.com\",\n  \"product_name\": \"Laptop Dell XPS 15\",\n  \"total_amount\": 1299.99\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				},
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1707177500000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_show_order",
+			"parentId": "fld_orders",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"url": "{{ _.base_url }}/api/orders/1",
+			"name": "Ver detalle de pedido",
+			"description": "Obtiene el detalle de un pedido específico por su ID",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1707177400000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_create_order_example2",
+			"parentId": "fld_orders",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"url": "{{ _.base_url }}/api/orders",
+			"name": "Crear pedido - Ejemplo 2",
+			"description": "Ejemplo adicional de creación de pedido con diferentes datos",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n  \"customer_name\": \"María García\",\n  \"customer_email\": \"maria.garcia@example.com\",\n  \"product_name\": \"iPhone 15 Pro\",\n  \"total_amount\": 999.00\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				},
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1707177300000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_create_order_validation",
+			"parentId": "fld_orders",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"url": "{{ _.base_url }}/api/orders",
+			"name": "Crear pedido - Validación de errores",
+			"description": "Ejemplo de request con datos inválidos para probar la validación",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n  \"customer_name\": \"\",\n  \"customer_email\": \"email-invalido\",\n  \"product_name\": \"\",\n  \"total_amount\": -10\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				},
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1707177200000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "fld_orders",
+			"parentId": "wrk_order_service",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"name": "Orders",
+			"description": "",
+			"environment": {},
+			"environmentPropertyOrder": null,
+			"metaSortKey": -1707177600000,
+			"_type": "request_group"
+		},
+		{
+			"_id": "wrk_order_service",
+			"parentId": null,
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"name": "Order Service API",
+			"description": "Colección de endpoints para el servicio de gestión de pedidos",
+			"scope": "collection",
+			"_type": "workspace"
+		},
+		{
+			"_id": "env_base",
+			"parentId": "wrk_order_service",
+			"modified": 1707177600000,
+			"created": 1707177600000,
+			"name": "Base Environment",
+			"data": {
+				"base_url": "http://localhost"
+			},
+			"dataPropertyOrder": {
+				"&": [
+					"base_url"
+				]
+			},
+			"color": null,
+			"isPrivate": false,
+			"metaSortKey": 1707177600000,
+			"_type": "environment"
+		}
+	]
+}
